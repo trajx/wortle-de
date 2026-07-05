@@ -1,0 +1,225 @@
+:root {
+  --bg: #121213;
+  --tile-border: #3a3a3c;
+  --tile-border-filled: #565758;
+  --text: #ffffff;
+  --correct: #538d4e;
+  --present: #b59f3b;
+  --absent: #3a3a3c;
+  --key-bg: #818384;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+header {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--tile-border);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+header button {
+  background: none;
+  border: 1px solid var(--tile-border-filled);
+  color: var(--text);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+header button:hover {
+  background: var(--tile-border);
+}
+
+.message {
+  min-height: 28px;
+  font-weight: bold;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: transparent;
+  transition: opacity 0.2s;
+}
+.message.show { background: #ffffff; color: #121213; }
+
+.hint {
+  max-width: 460px;
+  margin: 4px 16px 0;
+  padding: 10px 14px;
+  background: #1e1e1f;
+  border: 1px solid var(--tile-border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+  color: #d7dadc;
+}
+
+.hint .dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin: 0 2px -1px 6px;
+}
+.hint .dot.correct { background: var(--correct); }
+.hint .dot.present { background: var(--present); }
+.hint .dot.absent { background: var(--absent); border: 1px solid var(--tile-border-filled); }
+
+#board {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  margin: 18px 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.tile {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--tile-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: transform 0.15s;
+}
+
+.tile.filled {
+  border-color: var(--tile-border-filled);
+}
+
+.tile.correct { background: var(--correct); border-color: var(--correct); }
+.tile.present { background: var(--present); border-color: var(--present); }
+.tile.absent { background: var(--absent); border-color: var(--absent); }
+
+.tile.pop { transform: scale(1.08); }
+.tile.flip { animation: flip 0.5s ease; }
+
+@keyframes flip {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.row.shake { animation: shake 0.4s; }
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}
+
+#keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 500px;
+  padding: 0 8px 20px;
+}
+
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.key {
+  background: var(--key-bg);
+  color: var(--text);
+  border: none;
+  border-radius: 4px;
+  padding: 0;
+  height: 48px;
+  flex: 1;
+  max-width: 40px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.key.wide { max-width: 60px; font-size: 0.75rem; }
+
+.key.correct { background: var(--correct); }
+.key.present { background: var(--present); }
+.key.absent { background: var(--absent); opacity: 0.6; }
+
+.key:active { transform: scale(0.95); }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: var(--bg);
+  border: 1px solid var(--tile-border-filled);
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 380px;
+  width: 90%;
+}
+
+.modal-content h2 { margin-top: 0; }
+.modal-content p { font-size: 0.9rem; line-height: 1.4; }
+
+.example-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: 10px 0;
+}
+.example-row .tile { width: 100%; height: 42px; font-size: 1.4rem; }
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--correct);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 8px;
+}

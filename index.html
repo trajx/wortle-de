@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wörtle – Das deutsche Wortratespiel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="help-btn" aria-label="Anleitung">?</button>
+  <h1>WÖRTLE</h1>
+  <button id="new-btn" aria-label="Neues Spiel">↻</button>
+</header>
+
+<div id="message" class="message" aria-live="polite"></div>
+
+<p class="hint">
+  Errate das gesuchte 5-Buchstaben-Wort in 6 Versuchen.
+  Tippe Buchstaben über die Tastatur unten (oder deine echte Tastatur) und bestätige mit <strong>OK</strong>.
+  Nach jedem Versuch zeigen die Farben: <span class="dot correct"></span> richtiger Buchstabe & richtige Stelle,
+  <span class="dot present"></span> Buchstabe enthalten, aber falsche Stelle,
+  <span class="dot absent"></span> Buchstabe nicht enthalten.
+</p>
+
+<div id="board"></div>
+
+<div id="keyboard"></div>
+
+<div id="help-modal" class="modal hidden">
+  <div class="modal-content">
+    <h2>So wird gespielt</h2>
+    <p>Errate das WÖRTLE in 6 Versuchen. Jeder Versuch muss ein gültiges 5-Buchstaben-Wort sein.</p>
+    <p>Nach jedem Versuch ändert sich die Farbe der Kacheln, um zu zeigen, wie nah du dem Wort gekommen bist.</p>
+    <div class="example-row">
+      <div class="tile correct">W</div>
+      <div class="tile">O</div>
+      <div class="tile">R</div>
+      <div class="tile">T</div>
+      <div class="tile">E</div>
+    </div>
+    <p><strong>W</strong> ist im Wort und an der richtigen Stelle.</p>
+    <div class="example-row">
+      <div class="tile">S</div>
+      <div class="tile present">O</div>
+      <div class="tile">R</div>
+      <div class="tile">G</div>
+      <div class="tile">E</div>
+    </div>
+    <p><strong>O</strong> ist im Wort, aber an der falschen Stelle.</p>
+    <div class="example-row">
+      <div class="tile">L</div>
+      <div class="tile">A</div>
+      <div class="tile">U</div>
+      <div class="tile absent">N</div>
+      <div class="tile">E</div>
+    </div>
+    <p><strong>N</strong> ist gar nicht im Wort enthalten.</p>
+    <button id="close-help" class="btn">Los geht's</button>
+  </div>
+</div>
+
+<script src="words.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
